@@ -1,8 +1,13 @@
 :root {
   color-scheme: light;
-  font-family: Georgia, "Times New Roman", serif;
-  color: #69617f;
-  background: #d3cce9;
+  font-family: "Courier New", monospace;
+  --ink: #202d30;
+  --cream: #fff0bb;
+  --gold: #f5ce83;
+  --stone: #466e62;
+  --stone-light: #86a56c;
+  color: var(--cream);
+  background: #6f915e;
 }
 
 * {
@@ -24,12 +29,17 @@ body {
 }
 
 .stage-label {
-  margin: 0;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 8px 16px;
+  border: 3px solid var(--cream);
+  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--ink);
   text-align: center;
   font-size: clamp(18px, 3vw, 26px);
-  font-weight: normal;
+  font-weight: bold;
+  text-transform: uppercase;
   letter-spacing: .12em;
-  text-shadow: 0 2px 8px #fffaf2;
 }
 
 .journey {
@@ -37,19 +47,20 @@ body {
   width: 100%;
   height: auto;
   overflow: visible;
+  shape-rendering: crispEdges;
 }
 
 .route {
   fill: none;
-  stroke: #fff3da;
+  stroke: var(--cream);
   stroke-width: 7;
   stroke-dasharray: 10 15;
-  stroke-linecap: round;
-  filter: drop-shadow(0 2px 2px #746d8a66);
+  stroke-linecap: butt;
+  filter: drop-shadow(3px 3px 0 var(--ink));
 }
 
 .ground-shadow {
-  fill: #6a748533;
+  fill: #202d3066;
 }
 
 .route-dash {
@@ -68,49 +79,49 @@ body {
 }
 
 .pedestal-side {
-  fill: #b2a2c4;
-  stroke: #8e809f;
+  fill: var(--stone);
+  stroke: var(--ink);
   stroke-width: 2;
 }
 
 .pedestal-rim {
-  fill: #f2e6db;
-  stroke: #b7a7c6;
+  fill: var(--stone-light);
+  stroke: var(--ink);
   stroke-width: 2;
 }
 
 .pedestal-top {
-  fill: #d6c8de;
+  fill: #648b86;
 }
 
 .pedestal-detail {
   fill: none;
-  stroke: #d8cae0;
+  stroke: var(--stone-light);
   stroke-width: 3;
-  stroke-linecap: round;
+  stroke-linecap: square;
 }
 
 .stop text {
-  fill: #695b7c;
-  stroke: #fff5e7;
+  fill: var(--cream);
+  stroke: var(--ink);
   stroke-width: 5;
   paint-order: stroke;
   text-anchor: middle;
   font-size: 36px;
+  font-weight: bold;
 }
 
 .current .pedestal-top {
-  fill: #f5dcae;
+  fill: var(--gold);
 }
 
 .current .pedestal-rim {
-  stroke: #fff4d9;
-  filter: drop-shadow(0 0 12px #fff0c3);
+  fill: #b17a56;
 }
 
 .marker {
-  fill: #fff1c9;
-  stroke: #b9a0bb;
+  fill: var(--gold);
+  stroke: var(--ink);
   stroke-width: 2;
 }
 
@@ -135,4 +146,49 @@ body {
     max-height: 850px;
     margin-inline: auto;
   }
+}
+
+.stage-menu {
+  padding: 24px;
+  border: 4px solid var(--cream);
+  background: var(--ink);
+  box-shadow: 8px 8px 0 #202d3066;
+  text-align: center;
+}
+
+.stage-menu .stage-label {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.stage-menu ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage-menu a {
+  display: block;
+  padding: 10px;
+  border: 3px solid var(--stone-light);
+  background: var(--stone);
+  color: var(--cream);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.stage-menu a:hover,
+.stage-menu a:focus-visible {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.stage-menu a:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
 }

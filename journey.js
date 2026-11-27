@@ -4,9 +4,9 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const originalMap = journey.innerHTML;
 const mobileStops = [[110, 660], [310, 480], [110, 300], [300, 120]];
 const mobileRoutes = [
-  'M110 660 C110 550 310 590 310 480',
-  'M310 480 C310 370 110 410 110 300',
-  'M110 300 C110 190 300 230 300 120',
+  'M110 660h72v-52h64v-36h64v-92',
+  'M310 480h-64v-52h-64v-40h-72v-88',
+  'M110 300h64v-52h64v-40h62v-88',
 ];
 
 function renderJourney() {
